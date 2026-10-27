@@ -129,33 +129,37 @@ describe('adaptive difficulty', () => {
 })
 
 describe('problem generators', () => {
-  it('race addition uses two-digit+ addends and matching sums', () => {
+  it('race addition uses four-digit+ addends and matching sums', () => {
     for (let level = 1; level <= 3; level++) {
       for (let i = 0; i < 20; i++) {
         const p = generateRaceOpProblem('addition', level)
         const [a, b] = p.operands!
         expect(p.type).toBe('addition')
-        expect(a).toBeGreaterThanOrEqual(10)
-        expect(b).toBeGreaterThanOrEqual(10)
+        expect(a).toBeGreaterThanOrEqual(1000)
+        expect(b).toBeGreaterThanOrEqual(1000)
         expect(p.answer).toBe(a! + b!)
       }
     }
   })
 
-  it('race L1 addition stays in the teens', () => {
+  it('race L1 addition stays in four-digit thousands', () => {
     for (let i = 0; i < 20; i++) {
       const p = generateRaceOpProblem('addition', 1)
-      expect(p.operands![0]).toBeLessThanOrEqual(19)
-      expect(p.operands![1]).toBeLessThanOrEqual(19)
+      expect(p.operands![0]).toBeGreaterThanOrEqual(1000)
+      expect(p.operands![0]).toBeLessThanOrEqual(4999)
+      expect(p.operands![1]).toBeGreaterThanOrEqual(1000)
+      expect(p.operands![1]).toBeLessThanOrEqual(4999)
     }
   })
 
-  it('race subtraction never goes negative', () => {
+  it('race subtraction never goes negative and uses four-digit+', () => {
     for (let level = 1; level <= 3; level++) {
       for (let i = 0; i < 20; i++) {
         const p = generateRaceOpProblem('subtraction', level)
         const [a, b] = p.operands!
         expect(p.type).toBe('subtraction')
+        expect(a).toBeGreaterThanOrEqual(1000)
+        expect(b).toBeGreaterThanOrEqual(1000)
         expect(a).toBeGreaterThan(b!)
         expect(p.answer).toBe(a! - b!)
         expect(p.answer).toBeGreaterThan(0)
@@ -163,14 +167,14 @@ describe('problem generators', () => {
     }
   })
 
-  it('race L1 subtraction is two-digit minus one-digit', () => {
+  it('race L1 subtraction is four-digit minus four-digit', () => {
     for (let i = 0; i < 20; i++) {
       const p = generateRaceOpProblem('subtraction', 1)
       const [a, b] = p.operands!
-      expect(a).toBeGreaterThanOrEqual(11)
-      expect(a).toBeLessThanOrEqual(20)
-      expect(b).toBeGreaterThanOrEqual(1)
-      expect(b).toBeLessThanOrEqual(9)
+      expect(a).toBeGreaterThanOrEqual(2000)
+      expect(a).toBeLessThanOrEqual(4999)
+      expect(b).toBeGreaterThanOrEqual(1000)
+      expect(b).toBeLessThan(a!)
     }
   })
 
@@ -279,11 +283,13 @@ describe('problem generators', () => {
     }
   })
 
-  it('academy L1 sums stay within 10', () => {
+  it('academy L1 addition is one single-digit and one double-digit', () => {
     for (let i = 0; i < 20; i++) {
       const p = generateAcademyOpProblem('addition', 1)
-      expect(p.answer).toBeLessThanOrEqual(10)
-      expect(p.answer).toBe(p.operands![0]! + p.operands![1]!)
+      const [a, b] = p.operands!
+      const digits = [a!, b!].map((n) => String(n).length).sort()
+      expect(digits).toEqual([1, 2])
+      expect(p.answer).toBe(a! + b!)
     }
   })
 

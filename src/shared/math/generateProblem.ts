@@ -43,14 +43,14 @@ export function generateMathProblem(
   return generateOp(op, opLevels[op])
 }
 
-/** Two-digit+ addends; L1 stays in the teens so it starts easy. */
+/** Four-digit+ addends; each level grows the place-value span. */
 function generateRaceAddition(level: number): Problem {
   const range =
     level <= 1
-      ? { min: 10, max: 19 }
+      ? { min: 1000, max: 4999 }
       : level === 2
-        ? { min: 20, max: 49 }
-        : { min: 40, max: 99 }
+        ? { min: 2500, max: 9999 }
+        : { min: 10000, max: 49999 }
   const a = randomInt(range.min, range.max)
   const b = randomInt(range.min, range.max)
   return {
@@ -58,7 +58,7 @@ function generateRaceAddition(level: number): Problem {
     type: 'addition',
     prompt: `${a} + ${b}`,
     answer: a + b,
-    hint: `Add the ones, then the tens. ${a} + ${b}.`,
+    hint: `Line them up by place value — ones, tens, hundreds, thousands — then add.`,
     operands: [a, b],
     layout: 'vertical',
   }
@@ -69,14 +69,14 @@ function generateRaceSubtraction(level: number): Problem {
   let subtrahend: number
 
   if (level <= 1) {
-    minuend = randomInt(11, 20)
-    subtrahend = randomInt(1, Math.min(9, minuend - 1))
+    minuend = randomInt(2000, 4999)
+    subtrahend = randomInt(1000, minuend - 100)
   } else if (level === 2) {
-    minuend = randomInt(21, 50)
-    subtrahend = randomInt(10, Math.min(20, minuend - 2))
+    minuend = randomInt(4000, 9999)
+    subtrahend = randomInt(1500, Math.min(7500, minuend - 200))
   } else {
-    minuend = randomInt(40, 99)
-    subtrahend = randomInt(15, Math.min(60, minuend - 5))
+    minuend = randomInt(15000, 49999)
+    subtrahend = randomInt(5000, Math.min(35000, minuend - 500))
   }
 
   return {
@@ -84,9 +84,9 @@ function generateRaceSubtraction(level: number): Problem {
     type: 'subtraction',
     prompt: `${minuend} − ${subtrahend}`,
     answer: minuend - subtrahend,
-    hint: `Start at ${minuend} and count back ${subtrahend}.`,
+    hint: `Line them up by place value and subtract column by column. Borrow when you need to.`,
     operands: [minuend, subtrahend],
-    layout: level >= 2 ? 'vertical' : undefined,
+    layout: 'vertical',
   }
 }
 
@@ -262,14 +262,15 @@ export function generateRaceOpProblem(op: MathOp, level: number): Problem {
 
 function generateAcademyAddition(level: number): Problem {
   if (level <= 1) {
-    const a = randomInt(1, 9)
-    const b = randomInt(1, 10 - a)
+    const single = randomInt(1, 9)
+    const double = randomInt(10, 99)
+    const [a, b] = Math.random() < 0.5 ? [single, double] : [double, single]
     return {
       id: uid(),
       type: 'addition',
       prompt: `${a} + ${b}`,
       answer: a + b,
-      hint: `Start at ${a} and count up ${b} more.`,
+      hint: `Start at ${double} and count up ${single} more.`,
       operands: [a, b],
     }
   }
