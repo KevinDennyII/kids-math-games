@@ -186,10 +186,31 @@
   outline: none;
 }
 
+.cta-art-creatures {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 5.5rem;
+}
+
+.cta-trainer {
+  width: 112px !important;
+  height: 112px !important;
+}
+
+.cta-spark {
+  filter: drop-shadow(0 0 8px rgb(255 225 100 / 0.45));
+}
+
+.cta-lucario {
+  filter: drop-shadow(0 0 8px rgb(120 190 255 / 0.45));
+}
+
 .race-cta {
   background:
-    linear-gradient(160deg, #ffb347 0%, #ff7a18 100%);
-  color: #1b2430;
+    linear-gradient(160deg, #ffe566 0%, #ff7a45 38%, #ee1515 72%, #3d6fd8 100%);
+  color: #1a1f36;
 }
 
 .academy-cta {

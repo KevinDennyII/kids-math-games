@@ -3,7 +3,7 @@
  *  Previous cropped set kept in /public/characters/v1-cropped/
  */
 
-const V = 'v2'
+const V = 'v4'
 
 export const SPRITES = {
   car: `/characters/car-red.png?${V}`,
@@ -14,6 +14,10 @@ export const SPRITES = {
   cat: `/characters/cat.png?${V}`,
   unicorn: `/characters/unicorn.png?${V}`,
   bunny: `/characters/bunny.png?${V}`,
+  /** Boys’ Creature Quest art (transparent PNGs) */
+  trainerBuddy: `/characters/trainer-buddy.png?${V}`,
+  sparkJump: `/characters/spark-jump.png?${V}`,
+  lucario: `/characters/lucario.png?${V}`,
 } as const
 
 export type SpriteId = keyof typeof SPRITES

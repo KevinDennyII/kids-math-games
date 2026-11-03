@@ -1,5 +1,6 @@
 import { CharacterSprite } from '../../shared/characters/CharacterSprite'
 import { SPRITES } from '../../shared/characters/sprites'
+import { CatchBall } from './CreatureMascots'
 import { GameHeader } from '../../shared/components/GameHeader'
 import { MathPlayPanel } from '../../shared/components/MathPlayPanel'
 import { OperationPicker } from '../../shared/components/OperationPicker'
@@ -9,11 +10,13 @@ import { generateRaceOpProblem } from '../../shared/math/generateProblem'
 import './raceTheme.css'
 
 const RACE_BANNERS = {
-  correct: 'Nitro boost! Great drive!',
-  leveledUp: 'New track unlocked! Speed climbing!',
-  wrong: 'Almost! Check the hint and try another.',
-  leveledDown: 'Easy pit stop — try this level again.',
+  correct: 'Gotcha! Super effective!',
+  leveledUp: 'New evolution path unlocked!',
+  wrong: 'Not quite — check the hint and try again!',
+  leveledDown: 'Train a little easier — you got this!',
 } as const
+
+const TRAIL_MARKS = [0, 25, 50, 75, 100] as const
 
 export function RaceGame() {
   const game = useAdaptiveProblemGame({
@@ -33,9 +36,10 @@ export function RaceGame() {
   return (
     <main className="race-shell">
       <div className="race-sky" aria-hidden="true" />
+      <div className="race-confetti" aria-hidden="true" />
       <GameHeader
         classPrefix="race"
-        title="Racecar Math League"
+        title="Creature Quest Math"
         muted={game.muted}
         onToggleMute={() => game.setMuted(!game.muted)}
         onReset={game.reset}
@@ -44,50 +48,86 @@ export function RaceGame() {
       <StreakBar state={game.state} softTimerSeconds={15} />
       <OperationPicker gameId="race" />
 
-      <div className="race-stage" aria-hidden="true">
-        <div className="race-buddy-cheer">
+      <div
+        className={`race-cast ${game.celebrating ? 'is-cheer' : ''}`}
+        aria-hidden="true"
+      >
+        <div className="race-cast-slot race-cast-hero">
           <CharacterSprite
-            src={SPRITES.bunny}
+            src={SPRITES.trainerBuddy}
             alt=""
-            size="md"
+            size="xl"
+            motion="bob"
+            celebrate={game.celebrating}
+            className="race-art-trainer"
+          />
+          <span className="race-buddy-label">Trainer</span>
+        </div>
+        <div className="race-cast-slot">
+          <CharacterSprite
+            src={SPRITES.sparkJump}
+            alt=""
+            size="lg"
             motion="hop"
             celebrate={game.celebrating}
+            className="race-art-spark"
           />
-          <span className="race-buddy-label">Zap buddy</span>
+          <span className="race-buddy-label">Pikachu</span>
         </div>
+        <div className="race-cast-slot">
+          <CharacterSprite
+            src={SPRITES.lucario}
+            alt=""
+            size="lg"
+            motion="sway"
+            celebrate={game.celebrating}
+            className="race-art-lucario"
+          />
+          <span className="race-buddy-label">Lucario</span>
+        </div>
+        <div className="race-cast-slot">
+          <CatchBall celebrate={game.celebrating} size={68} />
+          <span className="race-buddy-label">Catch ball</span>
+        </div>
+      </div>
 
+      <div className="race-stage" aria-hidden="true">
         <div className="race-track">
-          <div className={`race-road ${game.celebrating ? 'is-boost' : ''}`}>
-            <div className="race-dash" />
-            <div className="race-car" style={{ left: `${progressPct}%` }}>
+          <div className={`race-trail ${game.celebrating ? 'is-boost' : ''}`}>
+            <div className="race-trail-fill" style={{ width: `${progressPct}%` }} />
+            <div className="race-trail-marks">
+              {TRAIL_MARKS.map((mark) => (
+                <span
+                  key={mark}
+                  className={`race-trail-mark ${progressPct >= mark ? 'is-lit' : ''}`}
+                  style={{ left: `${mark}%` }}
+                >
+                  <CatchBall size={22} />
+                </span>
+              ))}
+            </div>
+            <div className="race-hero" style={{ left: `${progressPct}%` }}>
               <CharacterSprite
-                src={SPRITES.car}
+                src={SPRITES.lucario}
                 alt=""
                 size="lg"
                 motion="drive"
                 celebrate={game.celebrating}
-                className="race-car-art"
+                className="race-hero-art"
               />
-              {game.celebrating ? <span className="race-nitro" /> : null}
             </div>
           </div>
-          <p className="race-lap">Lap progress</p>
+          <p className="race-lap">Quest progress · Lucario leads the way</p>
         </div>
 
         <div className="race-badges">
-          <img
-            className={`race-badge ${showLightning ? 'is-earned' : ''}`}
-            src={SPRITES.badgeLightning}
-            alt=""
-            width={56}
-            height={56}
+          <CatchBall
+            className={`race-badge-ball ${showLightning ? 'is-earned' : ''}`}
+            size={44}
           />
-          <img
-            className={`race-badge ${showFlame ? 'is-earned' : ''}`}
-            src={SPRITES.badgeFlame}
-            alt=""
-            width={56}
-            height={56}
+          <CatchBall
+            className={`race-badge-ball ${showFlame ? 'is-earned' : ''}`}
+            size={44}
           />
         </div>
       </div>

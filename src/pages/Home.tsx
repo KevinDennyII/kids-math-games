@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { CharacterSprite } from '../shared/characters/CharacterSprite'
 import { SPRITES } from '../shared/characters/sprites'
 import { ClockMascot } from '../games/clock/ClockMascot'
+import { CatchBall } from '../games/race/CreatureMascots'
 import './home.css'
 
 function ColorfulKeyboard() {
@@ -114,13 +115,36 @@ export function Home() {
             <span className="cta-title">Fox Rockets</span>
             <span className="cta-copy">Type word rockets before they land</span>
           </Link>
-          <Link className="home-cta race-cta" to="/race">
-            <div className="cta-art" aria-hidden="true">
-              <CharacterSprite src={SPRITES.car} alt="" size="lg" motion="drive" />
+          <Link className="home-cta race-cta" to="/mathforhim">
+            <div className="cta-art cta-art-creatures" aria-hidden="true">
+              <CharacterSprite
+                src={SPRITES.trainerBuddy}
+                alt=""
+                size="lg"
+                motion="bob"
+                className="cta-trainer"
+              />
+              <CharacterSprite
+                src={SPRITES.lucario}
+                alt=""
+                size="md"
+                motion="sway"
+                className="cta-lucario"
+              />
+              <CharacterSprite
+                src={SPRITES.sparkJump}
+                alt=""
+                size="md"
+                motion="hop"
+                className="cta-spark"
+              />
+              <CatchBall size={44} />
             </div>
             <span className="cta-kicker">For him</span>
-            <span className="cta-title">Racecar Math League</span>
-            <span className="cta-copy">Add, subtract, multiply, divide, fractions — pick your mix</span>
+            <span className="cta-title">Creature Quest Math</span>
+            <span className="cta-copy">
+              Trainer, Lucario & Pikachu — add, subtract, multiply, divide, fractions
+            </span>
           </Link>
           <Link className="home-cta academy-cta" to="/academy">
             <div className="cta-art cta-art-pets" aria-hidden="true">

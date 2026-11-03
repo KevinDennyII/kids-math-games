@@ -2,7 +2,7 @@
 
 Math and typing games on **dennymathgames.online**. Python Lab is on **coding.dennymathgames.online**. Brain Games is on **braingames.dennymathgames.online**. Same Netlify deploy, different hostnames.
 
-- **Racecar Math League** (`/race`) — addition, subtraction, multiplication, division, and fraction addition with independent levels (ages 8+)
+- **Creature Quest Math** (`/mathforhim`) — addition, subtraction, multiplication, division, and fraction addition with independent levels (ages 8+); trainer, Lucario & Pikachu quest theme
 - **Magical Math Academy** (`/academy`) — addition, subtraction, multiplication, and division with gentler independent levels (ages 6+)
 - **It’s TIME!** (`/clock`) — analog clock reading & setting that blends race + pet themes (both kids). Optional hands-on tutorial, then scaffolds o’clock → half past → quarters → count-by-5s with read and set modes.
 - **Fox Rockets** (`/typing`) — shared falling-words typing for both kids
@@ -83,7 +83,7 @@ Config is in [`netlify.toml`](netlify.toml) (build + SPA redirects).
    - **Build command:** `npm run build`
    - **Publish directory:** `dist`
    - **Node version:** 22 (set in `netlify.toml`)
-4. Deploy. Deep links (`/race`, `/academy`, `/clock`, `/typing`, `/coding`, `/brain`) work via SPA fallback.
+4. Deploy. Deep links (`/mathforhim`, `/academy`, `/clock`, `/typing`, `/coding`, `/brain`) work via SPA fallback.
 
 Optional CLI:
 

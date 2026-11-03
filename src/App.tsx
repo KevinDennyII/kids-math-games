@@ -58,7 +58,8 @@ export default function App() {
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/race" element={<RaceGame />} />
+        <Route path="/mathforhim" element={<RaceGame />} />
+        <Route path="/race" element={<Navigate to="/mathforhim" replace />} />
         <Route path="/academy" element={<AcademyGame />} />
         <Route path="/clock" element={<ClockGame />} />
         <Route path="/typing" element={<TypingGame />} />
