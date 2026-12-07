@@ -12,7 +12,7 @@ type Props = {
 
 const KEYS_NUMBER = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'clear', '0', 'go'] as const
 const KEYS_FRACTION = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '/', '0', 'clear', 'go'] as const
-const MAX_DIGITS = 4
+const MAX_DIGITS = 6
 const MAX_FRACTION_CHARS = 7
 
 export function NumberPad({

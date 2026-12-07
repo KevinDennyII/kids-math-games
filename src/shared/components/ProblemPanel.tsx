@@ -175,7 +175,7 @@ export function ProblemPanel({
             onChange(next)
             return
           }
-          const next = event.target.value.replace(/\D/g, '').slice(0, 4)
+          const next = event.target.value.replace(/\D/g, '').slice(0, 6)
           onChange(next)
         }}
         onKeyDown={(event) => {
